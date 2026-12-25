@@ -33,13 +33,13 @@ wc -l "$pkg/model/coco_80_labels_list.txt"
 ```bash
 (
   set -eu
-  case "$(git branch --show-current)" in
+  case "$(git symbolic-ref --short HEAD)" in
     new-board) launcher=board-run-yolo-new.sh ;;
     old-board) launcher=run-on-board.sh ;;
     *) echo "先切换到 new-board 或 old-board"; exit 1 ;;
   esac
   mkdir -p out
-  tar -czf "out/$(git branch --show-current)-camera_yolo.tgz" \
+  tar -czf "out/$(git symbolic-ref --short HEAD)-camera_yolo.tgz" \
     -C "$PWD/vm/camera_yolo/install/camera_yolo_Linux" camera_yolo lib model \
     -C "$PWD/board/01-camera-yolo" "$launcher"
 )

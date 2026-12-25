@@ -4,7 +4,7 @@ export XAUTHORITY=/var/run/lightdm/root/:0
 pkill -f gst-launch-1.0 2>/dev/null
 sleep 3
 echo "=== v4l2src props ==="
-gst-inspect-1.0 v4l2src 2>/dev/null | grep -iE 'max-buffers|io-mode|drop-uncached|do-timestamp' 
+gst-inspect-1.0 v4l2src 2>/dev/null | grep -iE 'max-buffers|io-mode|drop-uncached|do-timestamp'
 echo "=== xvimagesink double-buffer default ==="
 gst-inspect-1.0 xvimagesink 2>/dev/null | grep -iE 'double-buffer|sync'
 echo "=== test C: minimal latency pipeline (12s) ==="
