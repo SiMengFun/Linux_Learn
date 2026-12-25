@@ -1,0 +1,32 @@
+# Local access and workspace settings
+keys/
+.ssh/
+config/vm.env
+.env*
+*_ed25519*
+*.pem
+*.key
+known_hosts*
+# Build outputs, SDK binaries and camera captures
+out/
+build/
+install/
+logs/
+__pycache__/
+*.pyc
+*.log
+*.tgz
+*.tar.*
+*.img
+*.rknn
+*.onnx
+*.dtb
+*.dtbo
+*.so*
+*.o
+*.bak*
+*.jpg
+*.jpeg
+*.png
+*.bin
+*.fifo
