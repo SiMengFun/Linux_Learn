@@ -29,7 +29,7 @@
 };
 
 &hdmi {
-	status = "okay";
+	status = "disabled";
 	rockchip,phy-table =
 		<92812500  0x8009 0x0000 0x0270>,
 		<165000000 0x800b 0x0000 0x026d>,

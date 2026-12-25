@@ -23,15 +23,15 @@
 			native-mode = <&edp_timing0>;
 
 			edp_timing0: edp_timing0 {
-				clock-frequency = <150000000>;
-				hactive = <1920>;
-				vactive = <1080>;
-				hfront-porch = <150>;
-				hsync-len = <5>;
-				hback-porch = <5>;
-				vfront-porch = <3>;
-				vsync-len = <1>;
-				vback-porch = <9>;
+				clock-frequency = <69300000>;
+				hactive = <1366>;
+				vactive = <768>;
+				hfront-porch = <48>;
+				hsync-len = <32>;
+				hback-porch = <10>;
+				vfront-porch = <6>;
+				vsync-len = <4>;
+				vback-porch = <15>;
 				hsync-active = <0>;
 				vsync-active = <0>;
 				de-active = <0>;
@@ -103,6 +103,7 @@
 &edp {
 	status = "okay";
 	force-hpd;
+	data-lane = <1>;
     ports {
 		edp_out: port@1 {
 			reg = <1>;

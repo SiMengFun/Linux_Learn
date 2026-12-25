@@ -38,7 +38,7 @@
 	rx_delay = <0x25>;
 
 	phy-handle = <&rgmii_phy0>;
-	status = "okay";
+	status = "disabled";
 };
 
 &mdio1 {
