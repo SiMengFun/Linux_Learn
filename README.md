@@ -1,11 +1,20 @@
-# 泰山派 1M · RK3566 嵌入式 Linux 学习记录
+# 旧板 · 泰山派 1M（RK3566）
 
-两块板的硬件配置相同，使用 Linux 4.19.232 和 1366 × 768 eDP 屏。`main` 汇总共用代码与学习路线。部署时先选板，再使用该分支的启动脚本。
+[返回 main 导航](https://github.com/SiMengFun/Linux_Learn/tree/main) · [切换到新板](https://github.com/SiMengFun/Linux_Learn/tree/new-board)
 
-| 分支 | 摄像头启动方式 | 舵机部署记录 |
-| --- | --- | --- |
-| [new-board · 新板](https://github.com/SiMengFun/Linux_Learn/tree/new-board) | `board-run-yolo-new.sh` 停止桌面，后台运行，输出日志 | 双舵机云台 |
-| [old-board · 旧板](https://github.com/SiMengFun/Linux_Learn/tree/old-board) | `run-on-board.sh` 前台运行，可指定视频节点 | 单舵机、双舵机云台 |
+旧板用于回顾完整的三个实验。部署记录中，`/root/camera_yolo/` 已有 [run-on-board.sh](board/01-camera-yolo/run-on-board.sh)，`/root/servo_test/` 有单、双舵机两个脚本。另有独立的 `/root/rknn_yolov5_demo_Linux/` 示例。
+
+## 旧板启动 · 前台显示
+
+先按 [摄像头检查步骤](board/01-camera-yolo/README.md) 核对节点。脚本使用 `/tmp/video.fifo`，会停止匹配的 GStreamer 文件源管线。保存桌面工作，在 SSH 终端中操作。以下假设原来运行了 LightDM。
+
+```bash
+cd /root/camera_yolo
+systemctl stop lightdm
+bash run-on-board.sh /dev/video9
+```
+
+按 Ctrl+C 结束实验。查看 `/tmp/kms-display.log`，确认显示管线已退出，再用 `systemctl start lightdm` 恢复原有桌面。
 
 ## VM 交叉编译
 
