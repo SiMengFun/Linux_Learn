@@ -1,11 +1,22 @@
-# 泰山派 1M · RK3566 嵌入式 Linux 学习记录
+# 新板 · 泰山派 1M（RK3566）
 
-两块板的硬件配置相同，使用 Linux 4.19.232 和 1366 × 768 eDP 屏。`main` 汇总共用代码与学习路线。部署时先选板，再使用该分支的启动脚本。
+[返回 main 导航](https://github.com/SiMengFun/Linux_Learn/tree/main) · [切换到旧板](https://github.com/SiMengFun/Linux_Learn/tree/old-board)
 
-| 分支 | 摄像头启动方式 | 舵机部署记录 |
-| --- | --- | --- |
-| [new-board · 新板](https://github.com/SiMengFun/Linux_Learn/tree/new-board) | `board-run-yolo-new.sh` 停止桌面，后台运行，输出日志 | 双舵机云台 |
-| [old-board · 旧板](https://github.com/SiMengFun/Linux_Learn/tree/old-board) | `run-on-board.sh` 前台运行，可指定视频节点 | 单舵机、双舵机云台 |
+新板的部署记录包含 `/root/camera_yolo/` 下的程序、运行库、模型和标签，以及 `/root/servo_test/servo2_test.py`。单舵机实验仅供回顾。新板沿用独立的 [board-run-yolo-new.sh](board/01-camera-yolo/board-run-yolo-new.sh)，无需旧板的 `run-on-board.sh`。
+
+## 新板启动 · 后台显示
+
+先按 [摄像头检查步骤](board/01-camera-yolo/README.md) 核对节点。原脚本固定使用 `/dev/video9`，编号变化时先修改板上脚本。用 [VM 打包步骤](vm/README.md) 带上启动脚本，或把它单独复制到 `/root/camera_yolo/`。
+
+**运行前保存桌面工作并使用 SSH。** 脚本会停止 LightDM、强制结束匹配的推理与显示进程，并重建 FIFO 和日志。脚本退出后，推理和显示仍在后台运行。
+
+```bash
+cd /root/camera_yolo
+bash board-run-yolo-new.sh
+tail -n 20 /tmp/yolo.log /tmp/kms.log
+```
+
+用 `ps -eo pid,args | grep -E 'camera_yolo|gst-launch'` 确认本次进程，结束本次推理和显示后，若此前运行了桌面，用 `systemctl start lightdm` 恢复。
 
 ## VM 交叉编译
 
